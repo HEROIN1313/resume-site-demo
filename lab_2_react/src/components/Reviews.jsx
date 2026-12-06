@@ -21,9 +21,9 @@ export default function Reviews() {
         const fetchedReviews = await response.json();
         if (fetchedReviews.length > 0) {
           fetchedReviews.push({
-            id: 'demo-review',
-            name: 'Демонстраційний відгук',
-            body: 'Перемикач теми та контактна форма працюють у демонстраційній версії.',
+            id: 'bonus-ram-review',
+            name: 'Mark Bennett',
+            body: 'Hired someone to fix my PC. A couple of months later, I noticed it had 16 GB less RAM. Guess the technician took a stick as a tip.',
           });
         }
         setReviews(fetchedReviews);
@@ -44,7 +44,7 @@ export default function Reviews() {
       className="rounded-xl border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-700 dark:bg-slate-800"
     >
       <h2 id="reviews-heading" className="mb-3 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">
-        Демонстраційні відгуки
+        Відгуки
       </h2>
       {hasError && <p role="status">Не вдалося завантажити відгуки.</p>}
       {!hasError && reviews === null && <p role="status">Завантаження відгуків…</p>}

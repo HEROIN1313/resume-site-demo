@@ -4,7 +4,7 @@ function Header({ theme, onToggleTheme }) {
   return (
     <header className="bg-white p-6 rounded-xl shadow-lg border border-slate-200 hover:shadow-2xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300 flex flex-col md:flex-row md:justify-between md:items-start gap-4 dark:bg-slate-800 dark:border-slate-700">
       <div>
-        <h1 className="text-3xl font-bold text-slate-900 mb-2 dark:text-slate-100">Демонстраційне резюме</h1>
+        <h1 className="text-3xl font-bold text-slate-900 mb-2 dark:text-slate-100">Роман</h1>
         <p className="text-slate-600 dark:text-slate-300">
           Студент спеціальності «Кібербезпека» | Trainee Security Analyst / Web Developer
         </p>
@@ -26,9 +26,10 @@ function Header({ theme, onToggleTheme }) {
           <ContactForm />
         </div>
       </div>
-      <div className="text-sm text-slate-600 dark:text-slate-300">
-        <p>Демонстраційна пошта: <span>student@example.com</span></p>
-      </div>
+      <address className="not-italic text-sm text-slate-600 space-y-1 md:shrink-0 dark:text-slate-300">
+        <p>Email: roman@example.com</p>
+        <p>GitHub: @roman-resume</p>
+      </address>
     </header>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const contactSessionKey = 'resume.contactShown';
-const fieldClass = 'w-full rounded-md border border-slate-400 bg-white px-2 py-1.5 dark:border-slate-500 dark:bg-slate-900';
+const fieldClass = 'w-full rounded-md border border-slate-400 bg-white px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 dark:border-slate-500 dark:bg-slate-900 dark:focus-visible:outline-blue-400';
 const buttonClass = 'cursor-pointer rounded-md border border-slate-400 px-3 py-1.5';
 
 export default function ContactForm() {
@@ -49,7 +49,7 @@ export default function ContactForm() {
         ref={dialogRef}
         onClose={() => setIsOpen(false)}
         aria-labelledby="contact-heading"
-        className="m-auto max-h-[calc(100%-2rem)] w-[min(420px,calc(100%-2rem))] rounded-xl border border-slate-200 bg-white p-5 text-slate-900 backdrop:bg-slate-950/65 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+        className="m-auto max-h-[calc(100%-2rem)] w-[min(420px,calc(100%-2rem))] rounded-xl border border-slate-200 bg-white p-4 text-slate-900 backdrop:bg-slate-950/65 sm:p-5 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
       >
         <h2 id="contact-heading" className="mb-3 text-xl font-bold">Зворотний зв’язок</h2>
         <form
@@ -58,7 +58,7 @@ export default function ContactForm() {
           aria-describedby="contact-note"
           className="space-y-3"
         >
-          <p id="contact-note" className="text-sm">Демонстраційна форма. Дані залишаються у вашому браузері.</p>
+          <p id="contact-note" className="text-sm">Повідомлення з цієї форми не надсилаються.</p>
           <label className="grid gap-1">
             Ім’я
             <input required className={fieldClass} />
@@ -73,14 +73,14 @@ export default function ContactForm() {
           </label>
           <label className="grid gap-1">
             Повідомлення
-            <textarea rows="4" required className={fieldClass} />
+            <textarea rows="3" required className={fieldClass} />
           </label>
           <div className="flex flex-wrap gap-2">
             <button
               type="submit"
               className="cursor-pointer rounded-md bg-blue-700 px-3 py-1.5 text-white"
             >
-              Перевірити форму
+              Перевірити
             </button>
             <button type="button" onClick={() => setIsOpen(false)} className={buttonClass}>
               Закрити

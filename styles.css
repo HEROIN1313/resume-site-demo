@@ -273,8 +273,36 @@ button[type="submit"]:enabled {
     gap: 10px;
 }
 
+#contact-note {
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+#contact-form :is(input, textarea):focus-visible {
+    outline: 2px solid var(--highlight-color, #2563eb);
+    outline-offset: 1px;
+}
+
 #contact-form textarea {
     resize: vertical;
+}
+
+@media (max-height: 640px) {
+    #contact-dialog {
+        padding: 16px;
+    }
+
+    #contact-dialog h2 {
+        margin-bottom: 8px;
+    }
+
+    #contact-form {
+        gap: 8px;
+    }
+
+    #contact-form label {
+        gap: 4px;
+    }
 }
 
 body[data-theme="dark"] {

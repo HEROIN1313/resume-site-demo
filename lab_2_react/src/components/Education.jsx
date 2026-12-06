@@ -11,9 +11,6 @@ function Education() {
         <p className="text-slate-700 mt-1 dark:text-slate-300">
           <strong className="font-semibold text-slate-900 dark:text-slate-100">Спеціальність:</strong> Кібербезпека та захист інформації
         </p>
-        <p className="text-slate-500 text-sm mt-1 dark:text-slate-300">
-          Навчальні проєкти
-        </p>
       </article>
     </section>
   );

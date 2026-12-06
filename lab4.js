@@ -45,8 +45,8 @@ async function loadReviews() {
         const reviews = await response.json();
         if (reviews.length > 0) {
             reviews.push({
-                name: 'Демонстраційний відгук',
-                body: 'Перемикач теми та контактна форма працюють у демонстраційній версії.',
+                name: 'Mark Bennett',
+                body: 'Hired someone to fix my PC. A couple of months later, I noticed it had 16 GB less RAM. Guess the technician took a stick as a tip.',
             });
         }
         for (const review of reviews) {

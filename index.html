@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Демонстраційне резюме</title>
+    <title>Резюме | Роман</title>
 
     <!-- 1. Зовнішнє підключення стилів (External) -->
     <link rel="stylesheet" href="styles.css">
@@ -21,7 +21,7 @@
     <div class="container">
         <header id="main-header">
             <div>
-                <h1>Демонстраційне резюме</h1>
+                <h1>Роман</h1>
                 <!-- 3. Вбудований стиль (Inline) -->
                 <p class="subtitle" style="font-size: 1.05rem; color: var(--subtitle-color, #4b5563);">
                     Студент спеціальності «<span class="highlight">Кібербезпека</span>» | Trainee Security Analyst / Web Developer
@@ -39,9 +39,10 @@
                     </button>
                 </div>
             </div>
-            <div class="contacts">
-                <p>Демонстраційна пошта: <span>student@example.com</span></p>
-            </div>
+            <address class="contacts">
+                <p>Email: roman@example.com</p>
+                <p>GitHub: @roman-resume</p>
+            </address>
         </header>
 
         <main>
@@ -55,7 +56,6 @@
                 <article>
                     <h3>Навчальна програма з кібербезпеки</h3>
                     <p><strong>Спеціальність:</strong> Кібербезпека та захист інформації</p>
-                    <p>Навчальні проєкти</p>
                 </article>
             </section>
 
@@ -85,7 +85,7 @@
                 </article>
             </section>
             <section class="card" aria-labelledby="reviews-heading">
-                <h2 id="reviews-heading">Демонстраційні відгуки</h2>
+                <h2 id="reviews-heading">Відгуки</h2>
                 <p id="reviews-status" role="status">Завантаження відгуків…</p>
                 <div id="reviews-list"></div>
                 <template id="review-template">
@@ -106,14 +106,14 @@
 
     <dialog id="contact-dialog" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Зворотний зв’язок</h2>
-        <form method="dialog" autocomplete="off" aria-describedby="contact-note">
-            <p id="contact-note">Демонстраційна форма. Дані залишаються у вашому браузері.</p>
+        <form id="contact-form" method="dialog" autocomplete="off" aria-describedby="contact-note">
+            <p id="contact-note">Повідомлення з цієї форми не надсилаються.</p>
             <label>Ім’я <input required></label>
             <label>Email <input type="email" required></label>
             <label>Номер телефону <input type="tel" required></label>
-            <label>Повідомлення <textarea rows="4" required></textarea></label>
+            <label>Повідомлення <textarea rows="3" required></textarea></label>
             <div class="actions">
-                <button type="submit">Перевірити форму</button>
+                <button type="submit">Перевірити</button>
                 <button type="button" id="close-contact">Закрити</button>
             </div>
         </form>
