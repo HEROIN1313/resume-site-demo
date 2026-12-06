@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демонстраційне резюме</title>
+
+    <!-- 1. Зовнішнє підключення стилів (External) -->
+    <link rel="stylesheet" href="styles.css">
+    <script src="lab4.js" defer></script>
+
+    <!-- 2. Внутрішнє підключення стилів (Internal) -->
+    <style>
+        .highlight {
+            color: var(--highlight-color, #1d4ed8);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header id="main-header">
+            <div>
+                <h1>Демонстраційне резюме</h1>
+                <!-- 3. Вбудований стиль (Inline) -->
+                <p class="subtitle" style="font-size: 1.05rem; color: var(--subtitle-color, #4b5563);">
+                    Студент спеціальності «<span class="highlight">Кібербезпека</span>» | Trainee Security Analyst / Web Developer
+                </p>
+                <div class="actions">
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+                        <span class="theme-icon-window" aria-hidden="true">
+                            <span class="theme-icon-track"><span>☀︎</span><span>☾</span></span>
+                        </span>
+                        Нічна тема
+                    </button>
+                    <button type="button" id="open-contact">
+                        <span class="contact-icon" aria-hidden="true">📞︎</span>
+                        Зворотний зв’язок
+                    </button>
+                </div>
+            </div>
+            <div class="contacts">
+                <p>Демонстраційна пошта: <span>student@example.com</span></p>
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Про себе</h2>
+                <p>Захоплююся мережевою безпекою, аналізом логів, адмініструванням Linux та автоматизацією завдань за допомогою Python і C#.</p>
+            </section>
+
+            <section class="card">
+                <h2>Освіта</h2>
+                <article>
+                    <h3>Навчальна програма з кібербезпеки</h3>
+                    <p><strong>Спеціальність:</strong> Кібербезпека та захист інформації</p>
+                    <p>Навчальні проєкти</p>
+                </article>
+            </section>
+
+            <section class="card">
+                <h2>Технічні навички</h2>
+                <ul>
+                    <li><strong>Мови програмування:</strong> Python, C#, базовий JavaScript / HTML5</li>
+                    <li><strong>ОС та адміністрування:</strong> Linux (Ubuntu, Debian, Kali), bash-скрипти, systemd</li>
+                    <li><strong>Мережі та безпека:</strong> TCP/IP, Wireshark, Nmap, основи SIEM (Wazuh)</li>
+                    <li><strong>Інструменти:</strong> Git, GitHub, VS Code</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Практичний досвід та проєкти</h2>
+                <article>
+                    <h3>SOC Home Lab Setup</h3>
+                    <p>Розгортання лабораторного середовища для моніторингу подій безпеки та виявлення загроз.</p>
+                    <ul>
+                        <li>Налаштування pfSense, Wazuh SIEM та Suricata IDS/IPS.</li>
+                        <li>Аналіз телеметрії Sysmon та емуляція мережевих атак.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>Криптографічні утиліти на Python</h3>
+                    <p>Розробка скриптів генерації ключів RSA, симетричного шифрування та псевдовипадкових послідовностей (BBS).</p>
+                </article>
+            </section>
+            <section class="card" aria-labelledby="reviews-heading">
+                <h2 id="reviews-heading">Демонстраційні відгуки</h2>
+                <p id="reviews-status" role="status">Завантаження відгуків…</p>
+                <div id="reviews-list"></div>
+                <template id="review-template">
+                    <article>
+                        <h3></h3>
+                        <p></p>
+                    </article>
+                </template>
+            </section>
+        </main>
+
+        <footer>
+            <p>Навчальний проєкт</p>
+            <h2>Відомості про браузер та ОС</h2>
+            <ul id="browser-info"></ul>
+        </footer>
+    </div>
+
+    <dialog id="contact-dialog" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Зворотний зв’язок</h2>
+        <form method="dialog" autocomplete="off" aria-describedby="contact-note">
+            <p id="contact-note">Демонстраційна форма. Дані залишаються у вашому браузері.</p>
+            <label>Ім’я <input required></label>
+            <label>Email <input type="email" required></label>
+            <label>Номер телефону <input type="tel" required></label>
+            <label>Повідомлення <textarea rows="4" required></textarea></label>
+            <div class="actions">
+                <button type="submit">Перевірити форму</button>
+                <button type="button" id="close-contact">Закрити</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,312 @@
+
+/* 1. Керування блоковою моделлю (Box Model) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Селектори тегів */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #f3f4f6;
+    padding: 24px 16px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+h2 {
+    font-size: 1.25rem;
+    color: #1e3a8a;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 1.05rem;
+    color: #1f2937;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+p {
+    margin-bottom: 8px;
+}
+
+ul {
+    padding-left: 20px;
+    margin-bottom: 8px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+article {
+    margin-bottom: 12px;
+}
+
+address {
+    font-style: normal;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-top: 24px;
+    padding: 16px 0;
+    border-top: 1px solid #d1d5db;
+}
+
+/* 3. Селектори класів */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    margin-bottom: 8px;
+}
+
+.contacts {
+    flex-shrink: 0; /* Запобігає стисканню блоку контактів */
+}
+
+.contacts p {
+    margin-bottom: 4px;
+}
+
+/* 4. Селектор ID та макет сторінки (Flexbox) */
+#main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px; /* Обов'язковий простір між описом зліва та контактами справа */
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+/* 5. Селектори атрибутів */
+a[target="_blank"] {
+    font-weight: 500;
+}
+
+a[href^="mailto:"] {
+    text-decoration: underline;
+}
+
+/* 6. Псевдокласи (:hover, :focus) */
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* 7. Медіазапит для адаптивності на вузьких екранах */
+@media (max-width: 768px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    #main-header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button,
+#contact-form :is(input, textarea) {
+    border: 1px solid var(--control-border, #94a3b8);
+    border-radius: 6px;
+    background: var(--control-background, #fff);
+    color: inherit;
+    font: inherit;
+    padding: 6px 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button[type="submit"]:enabled {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+
+.theme-toggle,
+#open-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-icon {
+    font-family: "Segoe UI Symbol", system-ui, sans-serif;
+    font-variant-emoji: text;
+    line-height: 1;
+}
+
+#open-contact:active {
+    background: var(--contact-pressed, #e2e8f0);
+}
+
+.theme-toggle {
+    background: #31567d;
+    border-color: #4d729b;
+    color: #fff;
+    transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.theme-toggle[aria-pressed="true"] {
+    background: #101c31;
+    border-color: #526484;
+}
+
+.theme-icon-window {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    overflow: hidden;
+    color: #fde68a;
+    font-family: "Segoe UI Symbol", system-ui, sans-serif;
+}
+
+.theme-icon-track {
+    display: grid;
+    grid-auto-rows: 1.25rem;
+    place-items: center;
+    line-height: 1;
+    transition: transform 300ms ease;
+}
+
+.theme-toggle[aria-pressed="true"] .theme-icon-track {
+    transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-icon-track {
+        transition: none;
+    }
+}
+
+#reviews-status:empty {
+    display: none;
+}
+
+#reviews-list article + article {
+    border-top: 1px solid var(--section-border, #e5e7eb);
+}
+
+#browser-info {
+    list-style: none;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+#contact-dialog {
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 20px;
+    border: 1px solid var(--section-border, #e5e7eb);
+    border-radius: 8px;
+    background: var(--panel-background, #fff);
+    color: inherit;
+}
+
+#contact-dialog::backdrop {
+    background: rgb(15 23 42 / 65%);
+}
+
+#contact-form,
+#contact-form label {
+    display: grid;
+    gap: 6px;
+}
+
+#contact-form {
+    gap: 10px;
+}
+
+#contact-form textarea {
+    resize: vertical;
+}
+
+body[data-theme="dark"] {
+    color-scheme: dark;
+    --panel-background: #1e293b;
+    --section-border: #475569;
+    --control-background: #0f172a;
+    --control-border: #64748b;
+    --contact-pressed: #070e1e;
+    --subtitle-color: #cbd5e1;
+    --highlight-color: #93c5fd;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] :is(#main-header, .card) {
+    background-color: var(--panel-background);
+    border-color: var(--section-border);
+}
+
+[data-theme="dark"] :is(h1, h3) {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] :is(h2, a) {
+    color: var(--highlight-color);
+}
+
+[data-theme="dark"] :is(h2, footer) {
+    border-color: var(--section-border);
+}
+
+[data-theme="dark"] footer {
+    color: var(--subtitle-color);
+}
