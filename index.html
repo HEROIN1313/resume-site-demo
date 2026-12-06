@@ -45,8 +45,15 @@
             </address>
         </header>
 
+        <nav class="section-nav" aria-label="Розділи резюме">
+            <a href="#about">Про себе</a>
+            <a href="#skills">Навички</a>
+            <a href="#projects">Проєкти</a>
+            <a href="#reviews">Відгуки</a>
+        </nav>
+
         <main>
-            <section class="card">
+            <section class="card" id="about">
                 <h2>Про себе</h2>
                 <p>Захоплююся мережевою безпекою, аналізом логів, адмініструванням Linux та автоматизацією завдань за допомогою Python і C#.</p>
             </section>
@@ -59,7 +66,7 @@
                 </article>
             </section>
 
-            <section class="card">
+            <section class="card" id="skills">
                 <h2>Технічні навички</h2>
                 <ul>
                     <li><strong>Мови програмування:</strong> Python, C#, базовий JavaScript / HTML5</li>
@@ -69,7 +76,7 @@
                 </ul>
             </section>
 
-            <section class="card">
+            <section class="card" id="projects">
                 <h2>Практичний досвід та проєкти</h2>
                 <article>
                     <h3>SOC Home Lab Setup</h3>
@@ -84,7 +91,7 @@
                     <p>Розробка скриптів генерації ключів RSA, симетричного шифрування та псевдовипадкових послідовностей (BBS).</p>
                 </article>
             </section>
-            <section class="card" aria-labelledby="reviews-heading">
+            <section class="card" id="reviews" aria-labelledby="reviews-heading">
                 <h2 id="reviews-heading">Відгуки</h2>
                 <p id="reviews-status" role="status">Завантаження відгуків…</p>
                 <div id="reviews-list"></div>

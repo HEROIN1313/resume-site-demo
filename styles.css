@@ -351,3 +351,18 @@ body[data-theme="dark"] {
 [data-theme="dark"] footer {
     color: var(--subtitle-color);
 }
+
+
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 16px;
+}
+
+.section-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 10px;
+}
